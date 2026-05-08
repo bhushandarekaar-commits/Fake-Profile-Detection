@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare Profiles | ATRONZ Forensics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+<canvas id="particles-canvas"></canvas>
+
+<nav class="topnav" id="topnav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <div class="brand-logo"><i class="fa-solid fa-fingerprint"></i></div>
+      <div class="brand-text"><span class="brand-name">ATRONZ</span><span class="brand-sub">INNOVATIONS</span></div>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="/" class="nav-link" id="nav-scan"><i class="fa-solid fa-magnifying-glass-chart"></i> Scan</a>
+      <a href="/dashboard" class="nav-link" id="nav-dash"><i class="fa-solid fa-chart-mixed"></i> Dashboard</a>
+      <a href="/compare" class="nav-link active" id="nav-compare"><i class="fa-solid fa-code-compare"></i> Compare</a>
+      <a href="/batch" class="nav-link" id="nav-batch"><i class="fa-solid fa-layer-group"></i> Batch</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-status"><span class="pulse-dot"></span><span class="status-text">System Online</span></div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="/" class="drawer-link"><i class="fa-solid fa-magnifying-glass-chart"></i> Scan</a>
+  <a href="/dashboard" class="drawer-link"><i class="fa-solid fa-chart-mixed"></i> Dashboard</a>
+  <a href="/compare" class="drawer-link active"><i class="fa-solid fa-code-compare"></i> Compare</a>
+  <a href="/batch" class="drawer-link"><i class="fa-solid fa-layer-group"></i> Batch</a>
+</div>
+<div class="drawer-overlay" id="drawer-overlay"></div>
+
+<main class="page-main compare-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title"><i class="fa-solid fa-code-compare"></i> Profile Comparison</h1>
+      <p class="page-sub">Analyze two profiles side-by-side to compare authenticity signals.</p>
+    </div>
+  </div>
+
+  <div class="compare-inputs">
+    <div class="compare-input-col">
+      <div class="compare-label"><span class="compare-badge a">A</span> Profile 1</div>
+      <div class="field-wrap">
+        <i class="fa-solid fa-link field-icon"></i>
+        <input type="url" id="compare-url-a" placeholder="https://instagram.com/user_a" />
+      </div>
+    </div>
+    <div class="compare-vs"><i class="fa-solid fa-code-compare"></i></div>
+    <div class="compare-input-col">
+      <div class="compare-label"><span class="compare-badge b">B</span> Profile 2</div>
+      <div class="field-wrap">
+        <i class="fa-solid fa-link field-icon"></i>
+        <input type="url" id="compare-url-b" placeholder="https://twitter.com/user_b" />
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;margin:1.5rem 0">
+    <button class="btn-scan" id="btn-compare" style="max-width:320px">
+      <span class="btn-inner">
+        <i class="fa-solid fa-arrows-left-right-to-line"></i>
+        <span>Compare Profiles</span>
+      </span>
+      <div class="btn-shimmer"></div>
+    </button>
+  </div>
+
+  <!-- Compare Results -->
+  <div class="compare-results hidden" id="compare-results">
+    <div class="compare-col" id="compare-col-a">
+      <div class="compare-card-header"><span class="compare-badge a">A</span><span id="compare-name-a">Profile A</span></div>
+      <div class="compare-score-row">
+        <div class="compare-big-score" id="compare-score-a">—</div>
+        <div class="compare-verdict-badge" id="compare-verdict-a">—</div>
+      </div>
+      <ul class="factors-list compact" id="compare-factors-a"></ul>
+      <div class="compare-metrics" id="compare-metrics-a"></div>
+    </div>
+
+    <div class="compare-divider">
+      <div class="winner-banner hidden" id="winner-banner">
+        <i class="fa-solid fa-trophy"></i>
+        <span id="winner-text">Profile A is more authentic</span>
+      </div>
+    </div>
+
+    <div class="compare-col" id="compare-col-b">
+      <div class="compare-card-header"><span class="compare-badge b">B</span><span id="compare-name-b">Profile B</span></div>
+      <div class="compare-score-row">
+        <div class="compare-big-score" id="compare-score-b">—</div>
+        <div class="compare-verdict-badge" id="compare-verdict-b">—</div>
+      </div>
+      <ul class="factors-list compact" id="compare-factors-b"></ul>
+      <div class="compare-metrics" id="compare-metrics-b"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-logo sm"><i class="fa-solid fa-fingerprint"></i></div>
+      <div><div class="footer-name">ATRONZ INNOVATIONS</div><div class="footer-tagline">AI-Powered Social Media Intelligence</div></div>
+    </div>
+    <div class="footer-meta"><span>📧 support@atronz.com</span></div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+<script src="{{ url_for('static', filename='compare.js') }}"></script>
+</body>
+</html>

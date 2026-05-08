@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | ATRONZ Forensics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<canvas id="particles-canvas"></canvas>
+
+<nav class="topnav" id="topnav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <div class="brand-logo"><i class="fa-solid fa-fingerprint"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">ATRONZ</span>
+        <span class="brand-sub">INNOVATIONS</span>
+      </div>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="/" class="nav-link" id="nav-scan"><i class="fa-solid fa-magnifying-glass-chart"></i> Scan</a>
+      <a href="/dashboard" class="nav-link active" id="nav-dash"><i class="fa-solid fa-chart-mixed"></i> Dashboard</a>
+      <a href="/compare" class="nav-link" id="nav-compare"><i class="fa-solid fa-code-compare"></i> Compare</a>
+      <a href="/batch" class="nav-link" id="nav-batch"><i class="fa-solid fa-layer-group"></i> Batch</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-status"><span class="pulse-dot"></span><span class="status-text">System Online</span></div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="/" class="drawer-link"><i class="fa-solid fa-magnifying-glass-chart"></i> Scan</a>
+  <a href="/dashboard" class="drawer-link active"><i class="fa-solid fa-chart-mixed"></i> Dashboard</a>
+  <a href="/compare" class="drawer-link"><i class="fa-solid fa-code-compare"></i> Compare</a>
+  <a href="/batch" class="drawer-link"><i class="fa-solid fa-layer-group"></i> Batch</a>
+</div>
+<div class="drawer-overlay" id="drawer-overlay"></div>
+
+<main class="page-main dashboard-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title"><i class="fa-solid fa-chart-mixed"></i> Analytics Dashboard</h1>
+      <p class="page-sub">Aggregated intelligence from all profile scans.</p>
+    </div>
+    <a href="/" class="btn-outline"><i class="fa-solid fa-plus"></i> New Scan</a>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid" id="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon"><i class="fa-solid fa-database"></i></div>
+      <div class="kpi-body">
+        <div class="kpi-num" id="kpi-total">—</div>
+        <div class="kpi-lbl">Total Scans</div>
+      </div>
+    </div>
+    <div class="kpi-card danger">
+      <div class="kpi-icon"><i class="fa-solid fa-robot"></i></div>
+      <div class="kpi-body">
+        <div class="kpi-num" id="kpi-fake">—</div>
+        <div class="kpi-lbl">Fake Detected</div>
+      </div>
+    </div>
+    <div class="kpi-card warning">
+      <div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div class="kpi-body">
+        <div class="kpi-num" id="kpi-susp">—</div>
+        <div class="kpi-lbl">Suspicious</div>
+      </div>
+    </div>
+    <div class="kpi-card success">
+      <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <div class="kpi-body">
+        <div class="kpi-num" id="kpi-legit">—</div>
+        <div class="kpi-lbl">Legitimate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="charts-row">
+    <div class="chart-card wide">
+      <div class="chart-title"><i class="fa-solid fa-chart-line"></i> Risk Score Trend (Last 14 days)</div>
+      <div class="chart-body">
+        <canvas id="trend-chart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title"><i class="fa-solid fa-chart-pie"></i> Verdict Distribution</div>
+      <div class="chart-body" style="max-height:220px">
+        <canvas id="dist-chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Platform Breakdown + History -->
+  <div class="lower-row">
+    <div class="platform-card">
+      <div class="chart-title"><i class="fa-solid fa-layer-group"></i> Platform Breakdown</div>
+      <div id="platform-bars"></div>
+    </div>
+    <div class="history-card">
+      <div class="chart-title-row">
+        <div class="chart-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Scans</div>
+        <button class="btn-outline sm" id="export-csv"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+      </div>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Profile</th>
+              <th>Platform</th>
+              <th>Score</th>
+              <th>Verdict</th>
+              <th>Date</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-logo sm"><i class="fa-solid fa-fingerprint"></i></div>
+      <div><div class="footer-name">ATRONZ INNOVATIONS</div><div class="footer-tagline">AI-Powered Social Media Intelligence</div></div>
+    </div>
+    <div class="footer-meta">
+      <span>📧 support@atronz.com</span>
+      <span class="dot-sep">·</span>
+      <span>Python · scikit-learn · Flask · SQLite</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

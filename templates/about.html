@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>About | ATRONZ INNOVATIONS</title>
+  <meta name="description" content="Learn about ATRONZ INNOVATIONS' AI-powered fake profile detection technology, methodology, and team.">
+  <meta name="theme-color" content="#0a0f1e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="brand-text">
+          <span class="brand-name">ATRONZ</span>
+          <span class="brand-sub">INNOVATIONS</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> Detector</a>
+        <a href="/history" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+        <a href="/about" class="nav-link active"><i class="fa-solid fa-info-circle"></i> About</a>
+      </div>
+      <div class="nav-right">
+        <div class="system-badge">
+          <span class="pulse-dot"></span><span>AI Online</span>
+        </div>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu hidden" id="mobile-menu">
+      <a href="/" class="mobile-link"><i class="fa-solid fa-magnifying-glass"></i> Detector</a>
+      <a href="/history" class="mobile-link"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+      <a href="/about" class="mobile-link"><i class="fa-solid fa-info-circle"></i> About</a>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="container">
+
+      <!-- About Hero -->
+      <div class="about-hero">
+        <div class="about-badge"><i class="fa-solid fa-graduation-cap"></i> PROJECT REPORT</div>
+        <h1 class="page-title">About This Project</h1>
+        <p class="page-sub">Fake Profile Detection on Social Media Using Machine Learning</p>
+        <div class="about-org">
+          <i class="fa-solid fa-building"></i>
+          <strong>ATRONZ INNOVATIONS</strong>
+          <span class="about-phones">support@atronz.com</span>
+        </div>
+      </div>
+
+      <!-- Abstract -->
+      <div class="about-card">
+        <div class="about-card-header"><i class="fa-solid fa-scroll"></i> Abstract</div>
+        <p class="about-text">
+          This project presents a machine-learning system to detect fake and bot accounts on social media.
+          By extracting profile characteristics such as follower-to-following ratio, posting cadence, account age,
+          and bio text, the system builds a feature vector for each user. An ensemble of
+          <strong>Random Forest</strong> and <strong>Support Vector Machine</strong> classifiers determines
+          whether the profile is genuine or fabricated. Implemented with Python, scikit-learn, natural-language
+          processing, Pandas, and a Flask API, the solution offers real-time verdicts and stores results
+          for further analysis.
+        </p>
+      </div>
+
+      <!-- Block Diagram -->
+      <div class="about-card">
+        <div class="about-card-header"><i class="fa-solid fa-diagram-project"></i> System Architecture</div>
+        <div class="arch-diagram">
+          <div class="arch-row">
+            <div class="arch-box user"><i class="fa-solid fa-user"></i> User</div>
+          </div>
+          <div class="arch-arrows">
+            <div class="arch-arrow-label left">InputProfileData</div>
+            <div class="arch-arrow-label right">ShowVerdict</div>
+          </div>
+          <div class="arch-row">
+            <div class="arch-box frontend"><i class="fa-solid fa-desktop"></i> Frontend</div>
+          </div>
+          <div class="arch-arrows">
+            <div class="arch-arrow-label left">SendData</div>
+            <div class="arch-arrow-label right">JSONResponse</div>
+          </div>
+          <div class="arch-row">
+            <div class="arch-box backend highlight"><i class="fa-solid fa-server"></i> Backend (Flask API)</div>
+          </div>
+          <div class="arch-bottom-row">
+            <div class="arch-col">
+              <div class="arch-arrow-label center">ExtractFeatures</div>
+              <div class="arch-box feature"><i class="fa-solid fa-gears"></i> FeatureEngine</div>
+              <div class="arch-arrow-label center">ProfileFeatures</div>
+            </div>
+            <div class="arch-col">
+              <div class="arch-arrow-label center">StoreResult / FetchResult</div>
+              <div class="arch-box db"><i class="fa-solid fa-database"></i> Database (SQLite)</div>
+            </div>
+            <div class="arch-col">
+              <div class="arch-arrow-label center">FakeOrRealLabel</div>
+              <div class="arch-box classifier"><i class="fa-solid fa-brain"></i> EnsembleClassifier</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="about-card">
+        <div class="about-card-header"><i class="fa-solid fa-list-check"></i> Extracted Features (18+)</div>
+        <div class="features-grid">
+          <div class="feat-item"><i class="fa-solid fa-users"></i> Follower / Following Count</div>
+          <div class="feat-item"><i class="fa-solid fa-scale-balanced"></i> Follower-to-Following Ratio</div>
+          <div class="feat-item"><i class="fa-solid fa-images"></i> Post Count</div>
+          <div class="feat-item"><i class="fa-solid fa-calendar"></i> Account Age (days)</div>
+          <div class="feat-item"><i class="fa-solid fa-bolt"></i> Posting Frequency</div>
+          <div class="feat-item"><i class="fa-solid fa-image-portrait"></i> Has Profile Picture</div>
+          <div class="feat-item"><i class="fa-solid fa-file-lines"></i> Has Biography</div>
+          <div class="feat-item"><i class="fa-solid fa-heart"></i> Average Likes per Post</div>
+          <div class="feat-item"><i class="fa-solid fa-comment"></i> Average Comments per Post</div>
+          <div class="feat-item"><i class="fa-solid fa-circle-check"></i> Platform Verified</div>
+          <div class="feat-item"><i class="fa-solid fa-map-pin"></i> Location Set</div>
+          <div class="feat-item"><i class="fa-solid fa-font"></i> Name Matches Username</div>
+          <div class="feat-item"><i class="fa-solid fa-hashtag"></i> Digits in Username</div>
+          <div class="feat-item"><i class="fa-solid fa-underline"></i> Underscores in Username</div>
+          <div class="feat-item"><i class="fa-solid fa-dice"></i> Random-looking Username</div>
+          <div class="feat-item"><i class="fa-solid fa-ruler"></i> Username Length</div>
+          <div class="feat-item"><i class="fa-solid fa-chart-line"></i> Engagement Rate</div>
+          <div class="feat-item"><i class="fa-solid fa-globe"></i> Platform Type</div>
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="about-card">
+        <div class="about-card-header"><i class="fa-solid fa-code"></i> Technology Stack</div>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <div class="tech-icon python"><i class="fa-brands fa-python"></i></div>
+            <div class="tech-info">
+              <strong>Python 3.11</strong>
+              <span>Core language</span>
+            </div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-icon flask"><i class="fa-solid fa-flask"></i></div>
+            <div class="tech-info">
+              <strong>Flask</strong>
+              <span>REST API framework</span>
+            </div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-icon sklearn"><i class="fa-solid fa-brain"></i></div>
+            <div class="tech-info">
+              <strong>scikit-learn</strong>
+              <span>ML classifiers (RF + SVM)</span>
+            </div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-icon pandas"><i class="fa-solid fa-table"></i></div>
+            <div class="tech-info">
+              <strong>Pandas</strong>
+              <span>Data processing</span>
+            </div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-icon nlp"><i class="fa-solid fa-language"></i></div>
+            <div class="tech-info">
+              <strong>NLP</strong>
+              <span>Bio & username analysis</span>
+            </div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-icon sqlite"><i class="fa-solid fa-database"></i></div>
+            <div class="tech-info">
+              <strong>SQLite</strong>
+              <span>Zero-config storage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="about-cta">
+        <h2>Ready to Detect Fake Profiles?</h2>
+        <p>Try our AI-powered detector with any social media URL.</p>
+        <a href="/" class="action-btn primary large">
+          <i class="fa-solid fa-magnifying-glass"></i> Launch Detector
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer footer-compact">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2025 ATRONZ INNOVATIONS. All Rights Reserved.</span>
+        <span>📧 support@atronz.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch Analysis | ATRONZ Forensics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+<canvas id="particles-canvas"></canvas>
+
+<nav class="topnav" id="topnav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <div class="brand-logo"><i class="fa-solid fa-fingerprint"></i></div>
+      <div class="brand-text"><span class="brand-name">ATRONZ</span><span class="brand-sub">INNOVATIONS</span></div>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="/" class="nav-link" id="nav-scan"><i class="fa-solid fa-magnifying-glass-chart"></i> Scan</a>
+      <a href="/dashboard" class="nav-link" id="nav-dash"><i class="fa-solid fa-chart-mixed"></i> Dashboard</a>
+      <a href="/compare" class="nav-link" id="nav-compare"><i class="fa-solid fa-code-compare"></i> Compare</a>
+      <a href="/batch" class="nav-link active" id="nav-batch"><i class="fa-solid fa-layer-group"></i> Batch</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-status"><span class="pulse-dot"></span><span class="status-text">System Online</span></div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="/" class="drawer-link"><i class="fa-solid fa-magnifying-glass-chart"></i> Scan</a>
+  <a href="/dashboard" class="drawer-link"><i class="fa-solid fa-chart-mixed"></i> Dashboard</a>
+  <a href="/compare" class="drawer-link"><i class="fa-solid fa-code-compare"></i> Compare</a>
+  <a href="/batch" class="drawer-link active"><i class="fa-solid fa-layer-group"></i> Batch</a>
+</div>
+<div class="drawer-overlay" id="drawer-overlay"></div>
+
+<main class="page-main batch-page">
+  <div class="page-header">
+    <h1 class="page-title"><i class="fa-solid fa-layer-group"></i> Batch Analysis</h1>
+    <p class="page-sub">Scan up to 10 social media profiles simultaneously for high-throughput forensics.</p>
+  </div>
+
+  <div class="batch-input-card">
+    <div class="field-group">
+      <label for="batch-textarea">Profile Endpoints (One URL per line)</label>
+      <textarea id="batch-textarea" class="batch-textarea"
+        placeholder="https://instagram.com/user1&#10;https://twitter.com/user2&#10;https://tiktok.com/@user3"></textarea>
+    </div>
+    
+    <div class="batch-toolbar">
+      <div class="batch-count" id="batch-count">0 / 10 URLs</div>
+      <button class="btn-secondary sm" id="batch-clear"><i class="fa-solid fa-trash"></i> Clear List</button>
+    </div>
+
+    <button class="btn-scan" id="btn-batch">
+      <span class="btn-inner">
+        <i class="fa-solid fa-bolt-lightning"></i>
+        <span>Run Forensic Batch Analysis</span>
+      </span>
+      <div class="btn-shimmer"></div>
+    </button>
+  </div>
+
+  <!-- Progress -->
+  <div class="batch-progress hidden" id="batch-progress">
+    <div class="progress-text">Analyzing <span id="progress-num">0</span> profiles…</div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="batch-results hidden" id="batch-results">
+    <div class="batch-summary" id="batch-summary"></div>
+    <div class="batch-cards" id="batch-cards"></div>
+    <div style="display:flex;justify-content:center;margin-top:2rem">
+      <button class="btn-outline" id="batch-export-json"><i class="fa-solid fa-file-code"></i> Export All as JSON</button>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-logo sm"><i class="fa-solid fa-fingerprint"></i></div>
+      <div><div class="footer-name">ATRONZ INNOVATIONS</div><div class="footer-tagline">AI-Powered Social Media Intelligence</div></div>
+    </div>
+    <div class="footer-meta"><span>📧 support@atronz.com</span></div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+<script src="{{ url_for('static', filename='batch.js') }}"></script>
+</body>
+</html>

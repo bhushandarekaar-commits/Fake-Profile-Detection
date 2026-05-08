@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ATRONZ Innovations | Fake Profile Detection</title>
+  <meta name="description" content="AI-powered social media profile authenticity scanner using ensemble ML. Detect fake and bot accounts in real-time." />
+  <meta name="keywords" content="fake profile detection, social media, machine learning, AI, bot detection" />
+  <meta property="og:title" content="ATRONZ Innovations | Fake Profile Detection" />
+  <meta property="og:description" content="Real-time fake profile detection powered by Random Forest + SVM ensemble." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+
+<!-- ── Particle Background ───────────────────────────────────────────── -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ── Navigation ───────────────────────────────────────────────────── -->
+<nav class="topnav" id="topnav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand" id="nav-brand">
+      <div class="brand-logo">
+        <i class="fa-solid fa-fingerprint"></i>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">ATRONZ</span>
+        <span class="brand-sub">INNOVATIONS</span>
+      </div>
+    </a>
+
+    <div class="nav-links" id="nav-links">
+      <a href="/" class="nav-link active" id="nav-scan">
+        <i class="fa-solid fa-magnifying-glass-chart"></i> Scan
+      </a>
+      <a href="/dashboard" class="nav-link" id="nav-dash">
+        <i class="fa-solid fa-chart-mixed"></i> Dashboard
+      </a>
+      <a href="/compare" class="nav-link" id="nav-compare">
+        <i class="fa-solid fa-code-compare"></i> Compare
+      </a>
+      <a href="/batch" class="nav-link" id="nav-batch">
+        <i class="fa-solid fa-layer-group"></i> Batch
+      </a>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-status">
+        <span class="pulse-dot"></span>
+        <span class="status-text">System Online</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobile-drawer">
+  <a href="/" class="drawer-link active"><i class="fa-solid fa-magnifying-glass-chart"></i> Scan</a>
+  <a href="/dashboard" class="drawer-link"><i class="fa-solid fa-chart-mixed"></i> Dashboard</a>
+  <a href="/compare" class="drawer-link"><i class="fa-solid fa-code-compare"></i> Compare</a>
+  <a href="/batch" class="drawer-link"><i class="fa-solid fa-layer-group"></i> Batch</a>
+</div>
+<div class="drawer-overlay" id="drawer-overlay"></div>
+
+<!-- ── Hero ─────────────────────────────────────────────────────────── -->
+<section class="hero-section">
+  <div class="hero-badge">
+    <i class="fa-solid fa-shield-halved"></i>
+    <span>Powered by Random Forest + SVM Ensemble</span>
+  </div>
+  <h1 class="hero-title">
+    Detect <span class="gradient-text">Fake Profiles</span><br />
+    with AI Precision
+  </h1>
+  <p class="hero-sub">
+    Advanced machine learning forensics that analyzes 16+ behavioral signals
+    to determine if a social media profile is genuine or synthetic.
+  </p>
+</section>
+
+<!-- ── Main Analyzer ─────────────────────────────────────────────────── -->
+<main class="page-main">
+  <div class="analyzer-wrap">
+
+  <!-- Input Card -->
+  <div class="input-card" id="input-card">
+
+    <!-- Tabs: URL vs Manual -->
+    <div class="input-tabs">
+      <button class="tab-btn active" id="tab-url" data-tab="url">
+        <i class="fa-solid fa-link"></i> Profile URL
+      </button>
+      <button class="tab-btn" id="tab-manual" data-tab="manual">
+        <i class="fa-solid fa-sliders"></i> Manual Input
+      </button>
+    </div>
+
+    <!-- Tab: URL -->
+    <div class="tab-panel active" id="panel-url">
+      <form id="url-form" class="scan-form" novalidate>
+        <div class="field-group">
+          <label for="profile-url">Profile Endpoint</label>
+          <div class="field-wrap">
+            <i class="fa-solid fa-link field-icon"></i>
+            <input type="url" id="profile-url" name="profile-url"
+              placeholder="https://instagram.com/username"
+              autocomplete="off" autocorrect="off" spellcheck="false" />
+            <span class="field-clear" id="clear-url" title="Clear">
+              <i class="fa-solid fa-xmark"></i>
+            </span>
+          </div>
+          <p class="field-hint">Supports Instagram, Twitter/X, Facebook, LinkedIn, TikTok, YouTube, Reddit</p>
+        </div>
+
+        <div class="platform-chips" id="platform-chips">
+          <button type="button" class="chip" data-url="https://instagram.com/">
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </button>
+          <button type="button" class="chip" data-url="https://twitter.com/">
+            <i class="fa-brands fa-x-twitter"></i> Twitter/X
+          </button>
+          <button type="button" class="chip" data-url="https://facebook.com/">
+            <i class="fa-brands fa-facebook"></i> Facebook
+          </button>
+          <button type="button" class="chip" data-url="https://linkedin.com/in/">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </button>
+          <button type="button" class="chip" data-url="https://tiktok.com/@">
+            <i class="fa-brands fa-tiktok"></i> TikTok
+          </button>
+          <button type="button" class="chip" data-url="https://reddit.com/user/">
+            <i class="fa-brands fa-reddit"></i> Reddit
+          </button>
+        </div>
+
+        <button type="submit" class="btn-scan" id="btn-scan-url">
+          <span class="btn-inner">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+            <span>Initiate Forensic Scan</span>
+          </span>
+          <div class="btn-shimmer"></div>
+        </button>
+      </form>
+    </div>
+
+    <!-- Tab: Manual -->
+    <div class="tab-panel" id="panel-manual">
+      <form id="manual-form" class="scan-form manual-grid" novalidate>
+        <div class="field-group">
+          <label for="m-platform">Platform</label>
+          <select id="m-platform" name="platform">
+            <option value="instagram">Instagram</option>
+            <option value="twitter">Twitter / X</option>
+            <option value="facebook">Facebook</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="tiktok">TikTok</option>
+            <option value="youtube">YouTube</option>
+            <option value="reddit">Reddit</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="m-username">Username</label>
+          <input type="text" id="m-username" name="username" placeholder="@handle" />
+        </div>
+        <div class="field-group">
+          <label for="m-followers">Followers</label>
+          <input type="number" id="m-followers" name="followers" placeholder="0" min="0" />
+        </div>
+        <div class="field-group">
+          <label for="m-following">Following</label>
+          <input type="number" id="m-following" name="following" placeholder="0" min="0" />
+        </div>
+        <div class="field-group">
+          <label for="m-posts">Total Posts</label>
+          <input type="number" id="m-posts" name="posts" placeholder="0" min="0" />
+        </div>
+        <div class="field-group">
+          <label for="m-age">Account Age (days)</label>
+          <input type="number" id="m-age" name="age_days" placeholder="365" min="0" />
+        </div>
+        <div class="field-group">
+          <label for="m-likes">Avg Likes / Post</label>
+          <input type="number" id="m-likes" name="avg_likes" placeholder="0" min="0" />
+        </div>
+        <div class="field-group">
+          <label for="m-comments">Avg Comments / Post</label>
+          <input type="number" id="m-comments" name="avg_comments" placeholder="0" min="0" />
+        </div>
+        <div class="field-group">
+          <label for="m-digits">Digits in Username</label>
+          <input type="number" id="m-digits" name="name_digits" placeholder="0" min="0" max="20" />
+        </div>
+        <div class="field-group">
+          <label for="m-tagged">Tagged Photos</label>
+          <input type="number" id="m-tagged" name="tagged_photos" placeholder="0" min="0" />
+        </div>
+
+        <!-- Toggle checkboxes -->
+        <div class="toggle-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="m-pic" name="has_pic" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            Profile Picture
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="m-bio" name="has_bio" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            Has Biography
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="m-verified" name="verified" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            Verified Badge
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="m-loc" name="location_set" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            Location Set
+          </label>
+        </div>
+
+        <button type="submit" class="btn-scan full-span" id="btn-scan-manual">
+          <span class="btn-inner">
+            <i class="fa-solid fa-flask-vial"></i>
+            <span>Analyze Features</span>
+          </span>
+          <div class="btn-shimmer"></div>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Terminal Log -->
+  <div class="terminal-card" id="terminal-card">
+    <div class="terminal-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="terminal-title">ATRONZ Forensics Engine v3.0</span>
+    </div>
+    <div class="terminal-body" id="terminal-body">
+      <p><span class="t-dim">$</span> <span class="t-green">init</span> feature_engine<span class="t-cursor">█</span></p>
+    </div>
+  </div>
+
+  <!-- Results Panel ─────────────────────────────────────────────────── -->
+  <div class="results-card hidden" id="results-card">
+
+    <!-- Verdict Banner -->
+    <div class="verdict-strip" id="verdict-strip">
+      <div class="verdict-icon-box" id="verdict-icon-box">
+        <i class="fa-solid fa-check" id="verdict-icon"></i>
+      </div>
+      <div class="verdict-text">
+        <div class="verdict-platform" id="verdict-platform">Instagram</div>
+        <div class="verdict-username" id="verdict-username">@username</div>
+        <div class="verdict-title-row">
+          <h2 id="verdict-title">Likely Genuine</h2>
+          <span class="verdict-badge" id="verdict-badge">SAFE</span>
+        </div>
+        <p id="verdict-desc">Behavioral patterns align with authentic user activity.</p>
+      </div>
+      <div class="verdict-actions">
+        <button class="icon-btn" id="btn-export-json" title="Export JSON">
+          <i class="fa-solid fa-file-code"></i>
+        </button>
+        <button class="icon-btn" id="btn-copy-link" title="Copy share link">
+          <i class="fa-solid fa-share-nodes"></i>
+        </button>
+        <button class="icon-btn" id="btn-rescan" title="Rescan">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Score + Factors Grid -->
+    <div class="results-grid">
+
+      <!-- Score Ring -->
+      <div class="score-tile">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 200 200">
+            <circle class="ring-bg"   cx="100" cy="100" r="82" />
+            <circle class="ring-fill" cx="100" cy="100" r="82" id="score-ring" />
+          </svg>
+          <div class="ring-center">
+            <span class="ring-number" id="score-value">0</span>
+            <span class="ring-unit">/ 100</span>
+            <span class="ring-label">FAKE RISK</span>
+          </div>
+        </div>
+
+        <!-- Confidence Bar -->
+        <div class="confidence-wrap">
+          <div class="conf-row">
+            <span>Model Confidence</span>
+            <span id="conf-val">—</span>
+          </div>
+          <div class="conf-bar-bg">
+            <div class="conf-bar-fill" id="conf-bar"></div>
+          </div>
+        </div>
+
+        <!-- Model breakdown -->
+        <div class="model-breakdown">
+          <div class="model-item">
+            <span class="model-label">Random Forest</span>
+            <span class="model-val" id="rf-val">—</span>
+          </div>
+          <div class="model-item">
+            <span class="model-label">SVM</span>
+            <span class="model-val" id="svm-val">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Factors -->
+      <div class="factors-tile">
+        <div class="tile-header">
+          <i class="fa-solid fa-chart-network"></i>
+          <span>Telemetry Breakdown</span>
+        </div>
+        <ul class="factors-list" id="factors-list"></ul>
+      </div>
+
+      <!-- Feature Stats -->
+      <div class="stats-tile" id="stats-tile">
+        <div class="tile-header">
+          <i class="fa-solid fa-table-cells-large"></i>
+          <span>Profile Metrics</span>
+        </div>
+        <div class="metrics-grid" id="metrics-grid"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ── Stats Strip ───────────────────────────────────────────────────── -->
+<section class="stats-strip" id="stats-strip">
+  <div class="stat-item">
+    <span class="stat-num" id="s-total">—</span>
+    <span class="stat-lbl">Total Scans</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num danger" id="s-fake">—</span>
+    <span class="stat-lbl">Fake Detected</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num warning" id="s-susp">—</span>
+    <span class="stat-lbl">Suspicious</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num success" id="s-legit">—</span>
+    <span class="stat-lbl">Legitimate</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" id="s-avg">—</span>
+    <span class="stat-lbl">Avg Risk Score</span>
+  </div>
+</section>
+
+<!-- ── Recent History Strip ─────────────────────────────────────────── -->
+<section class="history-section">
+  <div class="section-header">
+    <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Scans</h2>
+    <a href="/dashboard" class="see-all">View all <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="history-list" id="history-list">
+    <div class="history-empty">No scans yet — analyze a profile above.</div>
+  </div>
+</section>
+
+<!-- ── Feature Highlights ────────────────────────────────────────────── -->
+<section class="features-section">
+  <h2 class="section-title">Why ATRONZ Forensics?</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-brain-circuit"></i></div>
+      <h3>Ensemble ML</h3>
+      <p>Random Forest + SVM weighted voting for higher accuracy than any single model.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+      <h3>Real-time Analysis</h3>
+      <p>Results in under 3 seconds. Cached for instant re-queries on the same profile.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-chart-bar"></i></div>
+      <h3>16+ Signals</h3>
+      <p>Followers, engagement rate, account age, posting cadence, username entropy & more.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+      <h3>Mobile Ready</h3>
+      <p>Fully responsive — works perfectly on any screen size or device.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+      <h3>Batch Mode</h3>
+      <p>Analyze up to 10 profiles simultaneously with a unified risk summary.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-database"></i></div>
+      <h3>History & Analytics</h3>
+      <p>Every scan is stored locally. Query trends, compare results, export data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-logo sm"><i class="fa-solid fa-fingerprint"></i></div>
+      <div>
+        <div class="footer-name">ATRONZ INNOVATIONS</div>
+        <div class="footer-tagline">AI-Powered Social Media Intelligence</div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>📧 support@atronz.com</span>
+      <span class="dot-sep">·</span>
+      <span>Python · scikit-learn · Flask · SQLite</span>
+    </div>
+    <div class="footer-copy">© 2026 ATRONZ Innovations. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

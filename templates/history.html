@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Scan History | ATRONZ INNOVATIONS</title>
+  <meta name="description" content="View all previously scanned social media profiles and their AI detection results.">
+  <meta name="theme-color" content="#0a0f1e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="brand-text">
+          <span class="brand-name">ATRONZ</span>
+          <span class="brand-sub">INNOVATIONS</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> Detector</a>
+        <a href="/history" class="nav-link active"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+        <a href="/about" class="nav-link"><i class="fa-solid fa-info-circle"></i> About</a>
+      </div>
+      <div class="nav-right">
+        <div class="system-badge">
+          <span class="pulse-dot"></span><span>AI Online</span>
+        </div>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu hidden" id="mobile-menu">
+      <a href="/" class="mobile-link"><i class="fa-solid fa-magnifying-glass"></i> Detector</a>
+      <a href="/history" class="mobile-link"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+      <a href="/about" class="mobile-link"><i class="fa-solid fa-info-circle"></i> About</a>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title"><i class="fa-solid fa-clock-rotate-left"></i> Scan History</h1>
+          <p class="page-sub">All previously analyzed social media profiles</p>
+        </div>
+        <a href="/" class="action-btn primary">
+          <i class="fa-solid fa-plus"></i> New Scan
+        </a>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="summary-cards" id="summary-cards">
+        <div class="sum-card total">
+          <i class="fa-solid fa-database"></i>
+          <div><span class="sum-val" id="h-total">—</span><span class="sum-label">Total Scanned</span></div>
+        </div>
+        <div class="sum-card danger">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div><span class="sum-val" id="h-fake">—</span><span class="sum-label">Fake Profiles</span></div>
+        </div>
+        <div class="sum-card success">
+          <i class="fa-solid fa-circle-check"></i>
+          <div><span class="sum-val" id="h-genuine">—</span><span class="sum-label">Genuine Profiles</span></div>
+        </div>
+        <div class="sum-card warning">
+          <i class="fa-solid fa-circle-question"></i>
+          <div><span class="sum-val" id="h-suspicious">—</span><span class="sum-label">Suspicious</span></div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="history-toolbar">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="fake">Fake</button>
+          <button class="filter-tab" data-filter="genuine">Genuine</button>
+          <button class="filter-tab" data-filter="suspicious">Suspicious</button>
+        </div>
+        <div class="history-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="history-search" placeholder="Search username or URL...">
+        </div>
+      </div>
+
+      <!-- History Table -->
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Profile</th>
+              <th>Platform</th>
+              <th>Score</th>
+              <th>Verdict</th>
+              <th>Scanned</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr class="loading-row">
+              <td colspan="7">
+                <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading...</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </main>
+
+  <footer class="footer footer-compact">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2025 ATRONZ INNOVATIONS. All Rights Reserved.</span>
+        <span>📧 support@atronz.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='history.js') }}"></script>
+</body>
+</html>
